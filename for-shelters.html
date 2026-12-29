@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>保護ハブ — 保護団体の皆さまへ</title>
+<link rel="icon" href="assets/logo-hogohub.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 色は hogohub.jp 本体と同じ */
+  :root {
+    --bg: #FAF5ED;
+    --yellow-soft: #FCF0D0;
+    --orange: #F2B13F;
+    --ink: #16284F;
+    --body: #34405C;
+    --muted: #6B7690;
+    --pink: #E8576F;
+    --coral: #E5776E;
+    --coral-deep: #D3625A;
+    --line: #E6DCCB;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Zen Maru Gothic', sans-serif; font-weight: 500; line-height: 1.9; font-size: 16px;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  .sample-bar { background: var(--ink); color: #fff; text-align: center; font-size: 13px; padding: 8px 16px; position: relative; z-index: 5; }
+
+  /* ヘッダー（本体と同じ並び） */
+  .hd { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo img { width: 60px; height: 60px; object-fit: contain; }
+  .logo-name { font-weight: 900; font-size: 24px; line-height: 1.1; }
+  .logo-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .hd-nav { background: #fff; border-radius: 999px; padding: 12px 26px; box-shadow: 0 6px 24px rgba(22, 40, 79, .06); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .hd-nav:hover { color: var(--pink); }
+
+  /* ヒーロー（本体と同じ、オレンジの丸とベージュの丘） */
+  .hero-area { position: relative; overflow: hidden; margin-top: -108px; padding-top: 108px; }
+  .hero-area::before {
+    content: ""; position: absolute; right: -12%; top: -10%; width: 58%; height: 105%;
+    background: #F1E8DA; border-radius: 48% 0 0 52% / 40% 0 0 60%; z-index: 0;
+  }
+  .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; max-width: 1080px; margin: 0 auto; padding: 40px 24px 120px; }
+  .hero-kicker { font-size: 17px; font-weight: 700; color: var(--pink); letter-spacing: .06em; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(30px, 4vw, 46px); font-weight: 900; line-height: 1.45; letter-spacing: .04em; margin-bottom: 28px; }
+  .hero-lead { font-size: 18px; font-weight: 700; line-height: 1.75; margin-bottom: 18px; }
+  .hero-text { color: var(--body); font-size: 15px; margin-bottom: 36px; }
+  .hero-text p + p { margin-top: 10px; }
+  .hero-photo { position: relative; aspect-ratio: 4 / 4.4; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 48px rgba(43, 24, 16, .12); }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease; }
+  .hero-photo img.is-on { opacity: 1; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--coral); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 16px; padding: 17px 36px; border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(229, 119, 110, .32);
+    transition: background .18s, transform .18s;
+  }
+  .btn:hover { background: var(--coral-deep); transform: translateY(-1px); }
+
+  /* 波の区切り */
+  .wave { display: block; width: 100%; height: clamp(48px, 7vw, 110px); margin-bottom: -1px; }
+
+  /* 見出し（本体と同じく中央・飾りなし） */
+  .title { text-align: center; font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: .08em; line-height: 1.5; }
+
+  /* できること（黄色の地に、本体のイラスト） */
+  .yellow { background: var(--yellow-soft); }
+  .features { padding: 32px 0 88px; }
+  .ills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; text-align: center; }
+  .ills img { height: 190px; width: auto; margin: 0 auto 18px; }
+  .badge { display: inline-block; background: var(--coral); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 16px; border-radius: 999px; margin-bottom: 12px; }
+  .ills p { font-size: 15px; font-weight: 700; line-height: 1.8; }
+
+
+
+  /* 「投稿づくり」の場所に流れる、実際の投稿 */
+  .ills > figure { min-width: 0; }
+  .ig-window { width: 100%; max-width: 340px; height: 190px; margin: 0 auto 18px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .ig-track { display: flex; width: max-content; animation: igScroll 36s linear infinite; }
+  .ig-window:hover .ig-track { animation-play-state: paused; }
+  .ig-track a { flex: 0 0 auto; margin-right: 12px; }
+  .ig-track img { width: 152px; height: 190px; object-fit: cover; border-radius: 12px; box-shadow: 0 6px 16px rgba(43, 24, 16, .12); }
+  .ig-more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--coral-deep); text-decoration: none; }
+  .ig-more:hover { text-decoration: underline; }
+  @keyframes igScroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ig-track { animation: none; } }
+
+
+  /* 画面幅いっぱいに流れる写真の帯（本体と同じ） */
+  .strip { overflow: hidden; padding: 0 0 96px; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .strip-track { display: flex; width: max-content; animation: strip 60s linear infinite; }
+  .strip-track img { width: 260px; height: 260px; object-fit: cover; border-radius: 22px; margin-right: 18px; box-shadow: 0 8px 20px rgba(43, 24, 16, .10); }
+  @keyframes strip { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } }
+
+  /* 素材待ちの枠 */
+  .ph { border: 2px dashed #D6CAB4; border-radius: 18px; color: var(--muted); background: rgba(255, 255, 255, .5); }
+  .ph-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--coral-deep); background: #FBE4E1; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+
+  /* 連携団体と団体さまの声 */
+  .partners { padding: 0 0 104px; }
+  .logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 40px 0 56px; }
+  .logos .ph { aspect-ratio: 3 / 2; display: grid; place-items: center; font-size: 12px; text-align: center; }
+  .voices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .voice { padding: 28px 32px; }
+  .voice p { font-size: 15px; line-height: 1.9; }
+  .voice cite { display: block; font-style: normal; font-size: 13px; margin-top: 12px; }
+
+  /* 目次（文字だけ） */
+  .toc { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .toc ul { display: flex; justify-content: center; gap: 36px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+  .toc ul::-webkit-scrollbar { display: none; }
+  .toc a { display: block; white-space: nowrap; text-decoration: none; font-size: 14px; font-weight: 700; color: var(--muted); padding: 16px 0 13px; border-bottom: 3px solid transparent; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.is-on { color: var(--ink); border-bottom-color: var(--pink); }
+
+  /* 基準まわり（白地で落ち着かせる） */
+  .white { background: #fff; }
+  .block { padding: 96px 0; }
+  .block + .block { border-top: 1px solid var(--line); }
+  .block-head { margin-bottom: 44px; }
+  .block-head h2 { font-size: 26px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; }
+  .block-head p { color: var(--body); margin-top: 10px; font-size: 15px; }
+
+
+  /* ＋ボタンで開く部分 */
+  .block--acc { padding: 0; }
+  .block--acc .narrow { padding-top: 0; }
+  .acc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 0; cursor: pointer; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc-title { display: block; font-size: 24px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; }
+  .acc-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .acc-icon { position: relative; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); transition: background .2s; }
+  .acc-icon::before, .acc-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: var(--ink); border-radius: 2px; transform: translate(-50%, -50%); transition: transform .25s, background .2s; }
+  .acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .acc summary:hover .acc-icon { background: var(--ink); }
+  .acc summary:hover .acc-icon::before, .acc summary:hover .acc-icon::after { background: #fff; }
+  .acc[open] .acc-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .acc-body { padding: 8px 0 72px; }
+  .block--acc:last-child { border-bottom: 1px solid var(--line); }
+
+  /* 必須要件 */
+  .req { display: grid; grid-template-columns: 200px 1fr; gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .req:last-of-type { border-bottom: 1px solid var(--line); }
+  .req h3 { font-size: 16px; font-weight: 700; }
+  .req h3 span { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .checks li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.8; color: var(--body); }
+  .checks li + li { margin-top: 12px; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%;
+    background: #FBE4E1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23D3625A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5'/%3E%3C/svg%3E") center / 18px no-repeat;
+  }
+  .checks small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .excluded { margin-top: 40px; background: var(--bg); border-radius: 18px; padding: 28px 32px; }
+  .excluded h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .excluded > p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .crosses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .crosses li { position: relative; padding-left: 24px; font-size: 15px; color: var(--body); }
+  .crosses li::before { content: "×"; position: absolute; left: 0; font-weight: 700; color: var(--muted); }
+
+  /* 望ましい基準：大きい番号＋見出し、その下に本文 */
+  .numbered li + li { margin-top: 40px; }
+  .numbered-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 8px; }
+  .numbered-num { font-size: 44px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .numbered h3 { font-size: 19px; font-weight: 700; }
+  .numbered p { color: var(--body); font-size: 15px; padding-left: 2px; }
+
+  /* 審査の流れ：縦に並べ、線でつなぐ */
+  .timeline { position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 17px; top: 20px; bottom: 20px; width: 2px; background: var(--line); }
+  .timeline > li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 20px; padding-bottom: 32px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .dot { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 0 0 6px #fff; }
+  .timeline h3 { font-size: 17px; font-weight: 700; line-height: 1.5; padding-top: 5px; margin-bottom: 4px; }
+  .timeline h3 .time { margin-left: 10px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 2px 10px; vertical-align: 2px; }
+  .timeline p { font-size: 15px; color: var(--body); }
+  .docs-list { margin-top: 14px; background: var(--bg); border-radius: 14px; padding: 18px 22px; }
+  .docs-list li + li { margin-top: 8px; }
+
+  /* 認定後 */
+  .after-cols { display: grid; gap: 24px; }
+  .after-cols h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .after-cols h3 span { color: var(--pink); margin-right: 6px; }
+  .after-cols p { font-size: 15px; color: var(--body); }
+  .stop { margin-top: 56px; }
+  .stop h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .stop-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--body); }
+  .stop-row:last-child { border-bottom: 1px solid var(--line); }
+  .pill { flex-shrink: 0; font-size: 13px; font-weight: 700; padding: 3px 14px; border-radius: 999px; background: var(--bg); color: var(--body); }
+  .pill--strong { background: #FBE4E1; color: var(--coral-deep); }
+  .fine { font-size: 12px; color: var(--muted); margin-top: 20px; }
+
+  /* 代表メッセージ */
+  .message { padding: 104px 0 72px; }
+  .message-body { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; margin-top: 48px; }
+  .message-photo { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 13px; text-align: center; }
+  .message-text { padding: 32px; }
+  .message-text p { font-size: 15px; }
+
+  /* 最後のお誘い（本体のフッターと同じ黄色） */
+  .cta { text-align: center; padding: 32px 0 96px; }
+  .cta h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; line-height: 1.6; letter-spacing: .04em; margin-bottom: 12px; }
+  .cta h2 em { font-style: normal; color: var(--pink); }
+  .cta p { color: var(--body); margin-bottom: 32px; }
+  .cta-note { font-size: 13px; color: var(--muted) !important; margin: 16px 0 0 !important; }
+
+  /* お申込みフォーム */
+  .form { max-width: 720px; margin: 0 auto; text-align: left; background: #fff; border-radius: 24px; padding: 48px 48px 40px; box-shadow: 0 10px 30px rgba(43, 24, 16, .06); }
+  .form fieldset { border: none; margin: 0; padding: 0; }
+  .form fieldset + fieldset { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .form legend { font-size: 18px; font-weight: 700; padding: 0; margin-bottom: 18px; }
+  .legend-sub { font-size: 14px; color: var(--muted); margin: -10px 0 16px !important; }
+  .field { display: block; margin-bottom: 18px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .field-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .req-tag { font-size: 11px; font-weight: 700; color: #fff; background: var(--coral); border-radius: 4px; padding: 1px 6px; }
+  .form input:not([type="checkbox"]), .form select, .form textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #FBF9F4;
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
+  .form .is-invalid { border-color: var(--coral) !important; background: #FFF5F4 !important; }
+  .choices { display: flex; gap: 10px; }
+  .choices.is-invalid .choice span { border-color: var(--coral); }
+  .choice input, .check input, .consent input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice span { display: inline-flex; align-items: center; min-width: 88px; justify-content: center; padding: 10px 18px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 700; cursor: pointer; background: #FBF9F4; }
+  .choice input:checked + span { border-color: var(--ink); background: #FFF6DE; }
+  .choice input:focus-visible + span, .check input:focus-visible + span::before, .consent input:focus-visible + span::before { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* チェックボックス（必須要件・同意） */
+  .req-checks-group { font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 6px !important; }
+  .req-checks-group:first-child { margin-top: 0 !important; }
+  .check, .consent { position: relative; display: block; cursor: pointer; }
+  .check span, .consent span { position: relative; display: block; padding: 10px 0 10px 36px; font-size: 15px; line-height: 1.7; color: var(--body); }
+  .check span::before, .consent span::before {
+    content: ""; position: absolute; left: 0; top: 11px; width: 22px; height: 22px; border-radius: 6px;
+    border: 1.5px solid #CFC5B3; background: #fff; transition: background .15s, border-color .15s;
+  }
+  .check input:checked + span::before, .consent input:checked + span::before {
+    background: var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3L14.5 7'/%3E%3C/svg%3E") center / 18px no-repeat;
+    border-color: var(--coral);
+  }
+  .check input:checked + span { color: var(--ink); }
+  .req-count { margin-top: 12px !important; font-size: 14px; font-weight: 700; color: var(--coral-deep); }
+  .consent { margin-top: 36px; }
+  .consent span { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; }
+  .consent span::before { top: 50%; transform: translateY(-50%); }
+  .consent.is-invalid span::before { border-color: var(--coral); }
+  .form-error { color: var(--coral-deep); font-size: 14px; font-weight: 700; margin-top: 8px !important; }
+  .form-submit { display: flex; width: 100%; justify-content: center; margin-top: 24px; border: none; cursor: pointer; font-family: inherit; }
+  .form .cta-note { text-align: center; }
+  .form-done { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 56px 32px; }
+  .form-done-title { font-size: 22px; font-weight: 900; margin-bottom: 8px !important; }
+
+  .ft { background: var(--yellow-soft); border-top: 1px solid #F1E2B5; padding: 28px 0 36px; font-size: 13px; color: var(--muted); }
+  .ft .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .ft a { text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .logos { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .hd { padding: 16px 20px; }
+    .logo img { width: 44px; height: 44px; }
+    .logo-name { font-size: 19px; }
+    .hd-nav { padding: 8px 18px; font-size: 14px; }
+    .hero-area { margin-top: -84px; padding-top: 84px; }
+    .hero-area::before { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 64px; }
+    .hero-photo { order: -1; aspect-ratio: 4 / 3; border-radius: 22px; }
+    .hero-kicker { font-size: 15px; }
+    .hero-lead { font-size: 16px; }
+    .btn { width: 100%; justify-content: center; }
+    .ills { grid-template-columns: 1fr; gap: 40px; }
+    .ills img { height: 150px; }
+    .ig-window { height: 170px; }
+    .ig-track img { width: 136px; height: 170px; }
+    .strip { padding-bottom: 64px; }
+    .strip-track img { width: 180px; height: 180px; border-radius: 18px; margin-right: 12px; }
+    .voices { grid-template-columns: 1fr; }
+    .toc ul { justify-content: flex-start; gap: 24px; }
+    .block { padding: 64px 0; }
+    .block--acc { padding: 0; }
+    .acc summary { padding: 28px 0; }
+    .acc-title { font-size: 20px; }
+    .acc-icon { width: 40px; height: 40px; }
+    .acc-body { padding-bottom: 48px; }
+    .req { grid-template-columns: 1fr; gap: 14px; }
+    .docs-list { padding: 14px 16px; }
+    .crosses { grid-template-columns: 1fr; }
+    .numbered-num { font-size: 34px; }
+    .numbered h3 { font-size: 17px; }
+    .after-cols { grid-template-columns: 1fr; gap: 28px; }
+    .stop-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .message { padding: 72px 0 48px; }
+    .form { padding: 28px 20px 24px; border-radius: 18px; }
+    .field-row { grid-template-columns: 1fr; }
+    .message-body { grid-template-columns: 1fr; gap: 20px; justify-items: center; }
+    .message-photo { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">これは公開前のサンプルです。点線の枠は、素材が届きしだい差し替えます。</div>
+
+<header class="hd">
+  <a class="logo" href="index.html">
+    <img src="assets/logo-hogohub.png" alt="">
+    <span>
+      <span class="logo-name">保護ハブ</span><br>
+      <span class="logo-sub">株式会社Shelter Mate</span>
+    </span>
+  </a>
+  <a class="hd-nav" href="index.html">トップへ</a>
+</header>
+
+<main>
+  <div class="hero-area">
+    <div class="hero">
+      <div>
+        <p class="hero-kicker">譲渡パートナーシップ 認定団体募集</p>
+        <h1>登録ご希望の<br>保護団体様へ</h1>
+        <p class="hero-lead">保護ハブでは、<br>譲渡パートナーシップの認定団体の募集をしております。</p>
+        <div class="hero-text">
+          <p>譲渡希望の申請を受け取ったけれど、条件の合う譲渡希望者と、なかなか出会えない。こんなお悩みはありませんか？</p>
+          <p>保護ハブは、保護団体さんが設定した譲渡条件をもとに、保護犬・保護猫と新しい家族との出会いをつなぐ譲渡マッチングプラットフォームです。</p>
+          <p>譲渡条件に合った里親候補との出会いをサポートし、安心できる譲渡につなげます。</p>
+        </div>
+        <a class="btn" href="index.html#about">保護ハブの想いを読む <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        <img class="is-on" src="assets/for-shelters-hero.jpg" alt="">
+        <img src="assets/for-shelters-hero6.jpg" alt="">
+        <img src="assets/for-shelters-hero2.jpg" alt="">
+        <img src="assets/for-shelters-hero5.jpg" alt="">
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#FCF0D0" d="M0,110 C240,20 520,0 760,28 C1000,56 1220,40 1440,14 L1440,110 Z"/></svg>
+  </div>
+
+  <div class="yellow">
+    <section class="features" id="features">
+      <div class="wrap">
+        <h2 class="title">保護ハブでできること</h2>
+        <div class="ills">
+          <figure>
+            <div class="ig-window" aria-label="保護ハブがつくった家族募集の投稿"><div class="ig-track"><a href="https://www.instagram.com/p/DhJrH5fjA2B/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/01.jpg" alt=""></a><a href="https://www.instagram.com/p/DhH9Q-Akii6/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/02.jpg" alt=""></a><a href="https://www.instagram.com/p/DhIR0GhjIh4/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/03.jpg" alt=""></a><a href="https://www.instagram.com/p/DhILATSDBVB/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/04.jpg" alt=""></a><a href="https://www.instagram.com/p/DhH2a01DJVo/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/05.jpg" alt=""></a><a href="https://www.instagram.com/p/DhHom3jks8u/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/06.jpg" alt=""></a><a href="https://www.instagram.com/p/DhHdMHJkrfG/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/07.jpg" alt=""></a><a href="https://www.instagram.com/p/DhFYbtwGHgM/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/08.jpg" alt=""></a><a href="https://www.instagram.com/p/DhFD3YOEpOx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/09.jpg" alt=""></a><a href="https://www.instagram.com/p/DhJrH5fjA2B/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/01.jpg" alt=""></a><a href="https://www.instagram.com/p/DhH9Q-Akii6/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/02.jpg" alt=""></a><a href="https://www.instagram.com/p/DhIR0GhjIh4/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/03.jpg" alt=""></a><a href="https://www.instagram.com/p/DhILATSDBVB/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/04.jpg" alt=""></a><a href="https://www.instagram.com/p/DhH2a01DJVo/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/05.jpg" alt=""></a><a href="https://www.instagram.com/p/DhHom3jks8u/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/06.jpg" alt=""></a><a href="https://www.instagram.com/p/DhHdMHJkrfG/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/07.jpg" alt=""></a><a href="https://www.instagram.com/p/DhFYbtwGHgM/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/08.jpg" alt=""></a><a href="https://www.instagram.com/p/DhFD3YOEpOx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/ig-posts/09.jpg" alt=""></a></div></div>
+            <span class="badge">投稿づくり</span>
+            <p>SNSやWEBサイトに載せる<br>家族募集の投稿をつくって掲載します</p>
+            <a class="ig-more" href="https://www.instagram.com/hogo_hub/" target="_blank" rel="noopener">@hogo_hub の投稿をもっと見る →</a>
+          </figure>
+          <figure>
+            <img src="assets/hw-steps/step2.png" alt="">
+            <span class="badge">マッチング</span>
+            <p>団体さまの譲渡条件に合いそうな<br>譲渡希望者さまをご紹介します</p>
+          </figure>
+          <figure>
+            <img src="assets/hw-steps/step3.png" alt="">
+            <span class="badge">相互紹介</span>
+            <p>ほかの団体で譲渡につながらなかった方に<br>条件の合う団体さまの子をご紹介します</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <img src="assets/hw/01.jpg" alt=""><img src="assets/hw/02.jpg" alt=""><img src="assets/hw/03.jpg" alt=""><img src="assets/hw/04.jpg" alt=""><img src="assets/hw/05.jpg" alt=""><img src="assets/hw/06.jpg" alt=""><img src="assets/hw/07.jpg" alt=""><img src="assets/hw/08.jpg" alt=""><img src="assets/hw/09.jpg" alt=""><img src="assets/hw/10.jpg" alt=""><img src="assets/hw/11.jpg" alt="">
+        <img src="assets/hw/01.jpg" alt=""><img src="assets/hw/02.jpg" alt=""><img src="assets/hw/03.jpg" alt=""><img src="assets/hw/04.jpg" alt=""><img src="assets/hw/05.jpg" alt=""><img src="assets/hw/06.jpg" alt=""><img src="assets/hw/07.jpg" alt=""><img src="assets/hw/08.jpg" alt=""><img src="assets/hw/09.jpg" alt=""><img src="assets/hw/10.jpg" alt=""><img src="assets/hw/11.jpg" alt="">
+      </div>
+    </div>
+
+    <section class="partners" id="partners">
+      <div class="wrap">
+        <h2 class="title">連携している団体さま</h2>
+        <div class="logos">
+          <div class="ph">団体ロゴ</div><div class="ph">団体ロゴ</div><div class="ph">団体ロゴ</div>
+          <div class="ph">団体ロゴ</div><div class="ph">団体ロゴ</div><div class="ph">団体ロゴ</div>
+        </div>
+        <div class="voices">
+          <blockquote class="ph voice">
+            <span class="ph-tag">素材待ち</span>
+            <p>ここに、連携している団体さまの一言コメントが入ります。保護ハブを使ってみてよかったことを、80〜120字ほどでいただく想定です。</p>
+            <cite>団体名 ／ ご担当者さま</cite>
+          </blockquote>
+          <blockquote class="ph voice">
+            <span class="ph-tag">素材待ち</span>
+            <p>ここに、連携している団体さまの一言コメントが入ります。保護ハブを使ってみてよかったことを、80〜120字ほどでいただく想定です。</p>
+            <cite>団体名 ／ ご担当者さま</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="toc" aria-label="このページの目次">
+    <ul>
+      <li><a href="#required">必須要件</a></li>
+      <li><a href="#ideal">望ましい基準</a></li>
+      <li><a href="#flow">審査の流れ</a></li>
+      <li><a href="#after">認定後</a></li>
+      <li><a href="#apply">お申込み</a></li>
+    </ul>
+  </nav>
+
+  <div class="white">
+    <section class="block" id="required">
+      <div class="narrow">
+        <div class="block-head">
+          <h2>必須要件</h2>
+          <p>次の12項目をすべて満たす必要があります。1つでも欠けている場合は掲載できません。</p>
+        </div>
+        <div class="req">
+          <h3>法令に関すること<span>3項目</span></h3>
+          <ul class="checks">
+            <li>犬猫を10頭以上、住居と分けた場所で飼っている場合は、第二種動物取扱業の届出をしている</li>
+            <li>第二種に当たる場合、犬猫ごとの入手先・譲渡日・譲渡先などを帳簿に記録し、5年間保存している</li>
+            <li>第一種動物取扱業の登録がある場合は、登録が有効で、行政処分を受けていない</li>
+          </ul>
+        </div>
+        <div class="req">
+          <h3>譲渡のルール<span>3項目</span></h3>
+          <ul class="checks">
+            <li>譲渡のときに、書面で譲渡契約を交わしている</li>
+            <li>譲渡費用は医療費などの実費の範囲で、内訳を前もって示している</li>
+            <li>繁殖業者からの引き取りや購入について、方針を明らかにしている</li>
+          </ul>
+        </div>
+        <div class="req">
+          <h3>団体の運営<span>6項目</span></h3>
+          <ul class="checks">
+            <li>所在地・連絡先・代表者名・設立目的と活動実績を公開している</li>
+            <li>収支などの財務情報を公開している</li>
+            <li>非営利の団体である（NPO法人、一般社団・財団法人、任意団体など）</li>
+            <li>活動を始めて1年以上たっている<small>設立から1年に満たない団体さまは、保護頭数や譲渡の実績、今後の見通しをうかがったうえで判断します。</small></li>
+            <li>掲載後は、保護動物の記録を ShelterLog でつける<small>申請の時点で使っていなくても大丈夫です。</small></li>
+            <li>反社会的勢力と関わりがない</li>
+          </ul>
+        </div>
+        <div class="excluded">
+          <h3>対象外となる団体</h3>
+          <p>ほかの要件を満たしていても掲載しません。</p>
+          <ul class="crosses">
+            <li>関係者に、過去の行政指導や犯罪歴がある（その疑いを含む）</li>
+            <li>財務に問題があり、活動を続けていくことが難しい</li>
+            <li>動物関連のビジネス（販売・繁殖など）をしている</li>
+            <li>収容できる数を超えて保護している、または多頭飼育崩壊のおそれがある（その疑いを含む）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--acc" id="ideal">
+      <div class="narrow">
+        <details class="acc">
+          <summary><span class="acc-text"><span class="acc-title">望ましい基準</span><span class="acc-sub">必須要件に加えて、目指していただきたい状態です。面談や更新のときに一緒に確認させていただきます。</span></span><span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="acc-body">
+        <ol class="numbered">
+          <li><div class="numbered-head"><span class="numbered-num">01</span><h3>医療・健康管理</h3></div><p>譲渡前のワクチン・駆虫・ノミダニ予防・避妊去勢、猫はFIV・FeLV検査。マイクロチップを装着し、登録変更を案内している。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">02</span><h3>情報の開示</h3></div><p>年齢・性格・既往歴・保護の経緯を正直に載せている。噛み癖や持病など、伝えにくいことも書いている。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">03</span><h3>譲渡審査とマッチング</h3></div><p>申込書、面談、住環境の確認、トライアル期間（目安1〜2週間）を設けている。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">04</span><h3>譲渡後のフォロー</h3></div><p>近況を確認している。飼えなくなったときの引き取り・引き継ぎを契約に書いている。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">05</span><h3>動物福祉</h3></div><p>保護頭数を、施設・スタッフ・資金で世話できる範囲に収め、よい飼育環境と医療体制がある。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">06</span><h3>運営の持続性</h3></div><p>代表者が動けなくなったときにも、動物の世話や譲渡を引き継げる人や体制がある。</p></li>
+          <li><div class="numbered-head"><span class="numbered-num">07</span><h3>運営の透明性</h3></div><p>年間の保護数・譲渡数などの実績を公開し、関係者への情報開示が十分である。</p></li>
+        </ol>
+        </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block block--acc" id="flow">
+      <div class="narrow">
+        <details class="acc">
+          <summary><span class="acc-text"><span class="acc-title">審査の流れ</span><span class="acc-sub">お申込みから結果のお知らせまで、目安は2〜3週間です。</span></span><span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="acc-body">
+        <ol class="timeline">
+          <li><span class="dot">1</span><div><h3>お申込み</h3><p>団体の情報と活動実績をお送りください。</p></div></li>
+          <li><span class="dot">2</span><div><h3>書類のご提出</h3><p>次の書類をお送りください。</p>
+            <ul class="checks docs-list">
+              <li>第二種動物取扱業の届出済証（対象の団体のみ）</li>
+              <li>譲渡契約書のひな形</li>
+              <li>譲渡費用の内訳</li>
+              <li>譲渡申込書のひな形</li>
+              <li>施設の写真（飼育場所や動物の様子が分かるもの5枚以上）</li>
+            </ul></div></li>
+          <li><span class="dot">3</span><div><h3>書類審査</h3><p>必須要件を満たしているかを確認します。</p></div></li>
+          <li><span class="dot">4</span><div><h3>オンライン面談<span class="time">30〜60分</span></h3><p>望ましい基準について、いまの状況をうかがいます。</p></div></li>
+          <li><span class="dot">5</span><div><h3>結果のお知らせ</h3><p>見送りの場合も理由をお伝えし、3か月後から再申請できます。</p></div></li>
+        </ol>
+        </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block block--acc" id="after">
+      <div class="narrow">
+        <details class="acc">
+          <summary><span class="acc-text"><span class="acc-title">認定後について</span><span class="acc-sub">更新、施設の見学、掲載を止める場合について</span></span><span class="acc-icon" aria-hidden="true"></span></summary>
+          <div class="acc-body">
+        <div class="after-cols">
+          <div><h3><span>●</span>2年ごとに更新</h3><p>活動実績と届出の状況をあらためてご提出いただき、ShelterLog の記録とあわせて確認します。</p></div>
+          <div><h3><span>●</span>1年に1回、施設の見学</h3><p>飼育環境や動物たちの様子を見せていただきます。</p></div>
+          <div><h3><span>●</span>アンケートと相談窓口</h3><p>譲渡を受けた方へのアンケートや窓口に届いた声は、団体さまに事実を確認します。</p></div>
+        </div>
+        <div class="stop">
+          <h3>掲載を止める場合</h3>
+          <div class="stop-row"><span>必須要件を満たさなくなった（届出切れ、行政処分など）</span><span class="pill pill--strong">すぐに停止</span></div>
+          <div class="stop-row"><span>動物の虐待や多頭飼育崩壊が確認された</span><span class="pill pill--strong">すぐに停止</span></div>
+          <div class="stop-row"><span>譲渡費用や動物の状態について、事実と違う説明があった</span><span class="pill">一時停止して確認</span></div>
+        </div>
+        </div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path fill="#FCF0D0" d="M0,60 C260,110 560,100 840,60 C1080,26 1280,30 1440,54 L1440,110 L0,110 Z"/></svg>
+  <div class="yellow">
+    <section class="message" id="message">
+      <div class="wrap">
+        <h2 class="title">代表メッセージ</h2>
+        <div class="message-body">
+          <div class="ph message-photo">代表の写真</div>
+          <div class="ph message-text">
+            <span class="ph-tag">素材待ち</span>
+            <p>ここに、代表からの短いメッセージが入ります。なぜ保護ハブを始めたのか、団体さまとどんな関係を築きたいのかを、150〜200字ほどでいただく想定です。</p>
+            <p style="margin-top:12px;font-size:13px;">株式会社Shelter Mate 代表 ／ お名前</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="apply">
+      <div class="wrap">
+        <h2>お申込み・お問い合わせ</h2>
+        <p>まずは<em>話だけ</em>聞いてみたい、でも大丈夫です。</p>
+
+        <form class="form" id="applyForm" novalidate>
+          <fieldset>
+            <legend>団体について</legend>
+            <label class="field"><span class="field-label">団体名<b class="req-tag">必須</b></span><input name="org" required></label>
+            <label class="field"><span class="field-label">団体の種類<b class="req-tag">必須</b></span>
+              <select name="type" required>
+                <option value="">選んでください</option>
+                <option>NPO法人</option><option>一般社団法人</option><option>一般財団法人</option><option>任意団体</option><option>その他</option>
+              </select>
+            </label>
+            <div class="field-row">
+              <label class="field"><span class="field-label">活動している都道府県<b class="req-tag">必須</b></span><input name="pref" required placeholder="例：東京都"></label>
+              <label class="field"><span class="field-label">活動を始めた年<b class="req-tag">必須</b></span><input name="since" required inputmode="numeric" placeholder="例：2018"></label>
+            </div>
+            <div class="field">
+              <span class="field-label">保護している動物<b class="req-tag">必須</b></span>
+              <div class="choices" data-group="animals">
+                <label class="choice"><input type="checkbox" name="animals" value="犬"><span>犬</span></label>
+                <label class="choice"><input type="checkbox" name="animals" value="猫"><span>猫</span></label>
+              </div>
+            </div>
+            <label class="field"><span class="field-label">ホームページ・SNS<b class="req-tag">必須</b></span><input name="url" type="url" required placeholder="https://"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>ご担当者さま</legend>
+            <label class="field"><span class="field-label">お名前<b class="req-tag">必須</b></span><input name="name" required></label>
+            <div class="field-row">
+              <label class="field"><span class="field-label">メールアドレス<b class="req-tag">必須</b></span><input name="email" type="email" required></label>
+              <label class="field"><span class="field-label">電話番号</span><input name="tel" type="tel"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>必須要件のチェック</legend>
+            <p class="legend-sub">当てはまるものにチェックを入れてください。分からない項目は空けたままで大丈夫です。面談のときに一緒に確認します。</p>
+            <div class="req-checks">
+              <p class="req-checks-group">法令に関すること</p>
+              <label class="check"><input type="checkbox" name="req"><span>犬猫を10頭以上、住居と分けた場所で飼っている場合は、第二種動物取扱業の届出をしている</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>第二種に当たる場合、犬猫ごとの入手先・譲渡日・譲渡先などを帳簿に記録し、5年間保存している</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>第一種動物取扱業の登録がある場合は、登録が有効で、行政処分を受けていない</span></label>
+              <p class="req-checks-group">譲渡のルール</p>
+              <label class="check"><input type="checkbox" name="req"><span>譲渡のときに、書面で譲渡契約を交わしている</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>譲渡費用は医療費などの実費の範囲で、内訳を前もって示している</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>繁殖業者からの引き取りや購入について、方針を明らかにしている</span></label>
+              <p class="req-checks-group">団体の運営</p>
+              <label class="check"><input type="checkbox" name="req"><span>所在地・連絡先・代表者名・設立目的と活動実績を公開している</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>収支などの財務情報を公開している</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>非営利の団体である</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>活動を始めて1年以上たっている</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>掲載後は、保護動物の記録を ShelterLog でつけることに同意する</span></label>
+              <label class="check"><input type="checkbox" name="req"><span>反社会的勢力と関わりがない</span></label>
+            </div>
+            <p class="req-count" id="reqCount">12項目中 0項目にチェック</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>ご質問など</legend>
+            <label class="field"><span class="field-label">気になることがあれば、ご自由にお書きください</span><textarea name="message" rows="4"></textarea></label>
+          </fieldset>
+
+          <label class="consent"><input type="checkbox" name="consent" required><span>個人情報の取り扱いに同意する<b class="req-tag">必須</b></span></label>
+          <p class="form-error" id="formError" hidden>必須の項目を入力してください。</p>
+          <button class="btn form-submit" type="submit">送信する <span aria-hidden="true">→</span></button>
+          <p class="cta-note">サンプルのため、送信しても実際には届きません。InstagramのDM（<a href="https://www.instagram.com/hogo_hub/" target="_blank" rel="noopener">@hogo_hub</a>）でも受け付けています。</p>
+        </form>
+
+        <div class="form-done" id="applyDone" hidden>
+          <p class="form-done-title">送信しました</p>
+          <p>内容を確認のうえ、担当者からご連絡します。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <span>© 株式会社Shelter Mate</span>
+    <a href="index.html">保護ハブ トップへ</a>
+  </div>
+</footer>
+
+<script>
+  // 写真を3秒ごとに、ゆっくり切り替える
+  const photos = document.querySelectorAll(".hero-photo img");
+  let current = 0;
+  setInterval(() => {
+    photos[current].classList.remove("is-on");
+    current = (current + 1) % photos.length;
+    photos[current].classList.add("is-on");
+  }, 3000);
+
+  // お申込みフォーム（サンプル：送信はせず、完了表示だけ出す）
+  const form = document.getElementById("applyForm");
+  const reqBoxes = form.querySelectorAll("input[name=req]");
+  const reqCount = document.getElementById("reqCount");
+  const updateCount = () => {
+    const n = [...reqBoxes].filter((b) => b.checked).length;
+    reqCount.textContent = "12項目中 " + n + "項目にチェック";
+  };
+  reqBoxes.forEach((b) => b.addEventListener("change", updateCount));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll("[required]").forEach((el) => {
+      const ok = el.type === "checkbox" ? el.checked : el.checkValidity() && el.value.trim() !== "";
+      const target = el.type === "checkbox" ? el.closest(".consent") : el;
+      target.classList.toggle("is-invalid", !ok);
+      if (!ok && !firstBad) firstBad = target;
+    });
+    const animals = form.querySelector("[data-group=animals]");
+    const animalOk = form.querySelectorAll("input[name=animals]:checked").length > 0;
+    animals.classList.toggle("is-invalid", !animalOk);
+    if (!animalOk && !firstBad) firstBad = animals;
+    document.getElementById("formError").hidden = !firstBad;
+    if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    form.hidden = true;
+    document.getElementById("applyDone").hidden = false;
+    document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+  });
+  form.addEventListener("input", (e) => e.target.classList.remove("is-invalid"));
+  form.addEventListener("change", (e) => {
+    const c = e.target.closest(".consent, [data-group]");
+    if (c) c.classList.remove("is-invalid");
+  });
+
+  // 目次から飛んだときは、閉じている部分を開く
+  document.querySelectorAll(".toc a").forEach((a) => {
+    a.addEventListener("click", () => {
+      const acc = document.querySelector(a.getAttribute("href") + " details");
+      if (acc) acc.open = true;
+    });
+  });
+
+  // いま読んでいる場所を目次で示す
+  const tocLinks = document.querySelectorAll(".toc a");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      tocLinks.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  tocLinks.forEach((a) => observer.observe(document.querySelector(a.getAttribute("href"))));
+</script>
+</body>
+</html>
